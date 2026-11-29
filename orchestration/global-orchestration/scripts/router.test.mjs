@@ -4,6 +4,7 @@ import {route, acceptance, auditProjection, policy} from './router.mjs';
 
 const now = 1_800_000_000_000;
 const digest = 'a'.repeat(64);
+const accountId = 'account_1';
 function context(role = 'sol') {
   const packet = {
     runId:'run_1', scope:'project_1', role, risk:'low', dataClass:'public',
@@ -12,9 +13,9 @@ function context(role = 'sol') {
   };
   const models = [...new Set(Object.values(policy.models).flat())];
   const host = {
-    now, scope:packet.scope, surface:'codex', allowedModels:models,
+    now, accountId, scope:packet.scope, surface:'codex', allowedModels:models,
     availableSlots:4, activeHelpers:0,
-    capabilities:models.map(model => ({model, surface:'codex', scope:packet.scope,
+    capabilities:models.map(model => ({model, accountId, surface:'codex', scope:packet.scope,
       available:true, observedAt:now, dataClasses:['public','private']})),
     allowance:{accountId:'account_1', relevantWindows:['short','weekly'], observations:[
       {accountId:'account_1',windowId:'short',usedPercent:10,observedAt:now},
@@ -30,7 +31,7 @@ function reason(packet, host, status, expected) {
   return actual;
 }
 function reviewContext() {
-  return {candidateDigest:digest, testsPassed:true, authorInvocationId:'author_1', now,
+  return {candidateDigest:digest, tests:{passed:true, candidateDigest:digest}, authorInvocationId:'author_1', now,
     review:{model:'gpt-6.2-astra', verdict:'pass', candidateDigest:digest,
       invocationId:'reviewer_1', completedAt:now}};
 }
@@ -94,6 +95,25 @@ test('missing, stale, wrong-account and duplicate allowance evidence hold new di
     h=>{h.allowance.observations.push({...h.allowance.observations[0]});}]) {
     const {packet,host}=context(); mutate(host); reason(packet,host,'hold','usage_unknown');
   }
+});
+
+test('binds allowance and capability evidence to the executing account', () => {
+  const {packet,host}=context();
+  const own = host.capabilities.find(cap => cap.model === 'gpt-6.2-sol');
+  const other = {...own, accountId:'other_account'};
+  host.capabilities = [other];
+  reason(packet,host,'hold','required_model_unavailable');
+  host.capabilities = [{...own, accountId:undefined}];
+  reason(packet,host,'hold','required_model_unavailable');
+  host.capabilities = [other, own];
+  assert.equal(route(packet,host).model,'gpt-6.2-sol');
+
+  host.allowance.accountId = 'other_account';
+  host.allowance.observations.forEach(row => { row.accountId = 'other_account'; });
+  reason(packet,host,'hold','allowance_account_mismatch');
+
+  delete host.accountId;
+  reason(packet,host,'hold','execution_account_unknown');
 });
 
 test('an exhausted relevant allowance window blocks even when others have capacity', () => {
@@ -218,10 +238,19 @@ test('invalid routing identities, numbers and enumerations are rejected', () => 
 });
 
 test('acceptance requires passing tests independently of review', () => {
-  for(const testsPassed of [false,undefined,'true']) {
-    const input=reviewContext(); input.testsPassed=testsPassed;
+  for(const tests of [false,undefined,'true', {passed:true},
+    {passed:true,candidateDigest:[digest]}, {passed:false,candidateDigest:digest}]) {
+    const input=reviewContext(); input.tests=tests;
     assert.equal(acceptance(input).reason,'tests_required');
   }
+  const {tests, ...legacy} = reviewContext();
+  assert.equal(acceptance({...legacy, testsPassed:tests.passed}).reason,'tests_required');
+});
+
+test('passing tests from another candidate cannot satisfy an exact Astra review', () => {
+  const input=reviewContext();
+  input.tests.candidateDigest='b'.repeat(64);
+  assert.deepEqual(acceptance(input),{status:'waiting',reason:'tests_candidate_mismatch'});
 });
 
 test('acceptance fails closed on absent, mismatched or nonindependent Astra review', () => {
@@ -240,7 +269,7 @@ test('a matching independent Astra receipt accepts only the tested candidate and
 });
 
 test('acceptance rejects malformed candidate identifiers and clock input', () => {
-  for(const change of [{candidateDigest:'a'.repeat(63)},{candidateDigest:'A'.repeat(64)},
+  for(const change of [{candidateDigest:'a'.repeat(63)},{candidateDigest:'A'.repeat(64)},{candidateDigest:[digest]},
     {authorInvocationId:'token with spaces'},{now:NaN}]) {
     assert.throws(()=>acceptance({...reviewContext(),...change}),TypeError);
   }
@@ -251,7 +280,7 @@ test('audit projection preserves only approved metadata and never arbitrary payl
     candidateDigest:digest,status:'accepted',reason:'matching_tests_and_astra',
     inputTokens:100,outputTokens:50,elapsedMs:12,cost:0,
     prompt:'CONFIDENTIAL_PROMPT',response:'CONFIDENTIAL_RESPONSE',apiKey:'SECRET_KEY',
-    authorization:'Bearer SECRET',scope:'PRIVATE_PROJECT',review:{private:'SECRET'},
+    authorization:'Bearer SECRET',scope:'PRIVATE_PROJECT',accountId:'SECRET_ACCOUNT',review:{private:'SECRET'},
     capabilities:[{secret:'SECRET'}]};
   assert.deepEqual(auditProjection(event),{schemaVersion:1,runId:'run_1',packetId:'packet_1',
     role:'astra',model:'gpt-6.2-astra',candidateDigest:digest,status:'accepted',

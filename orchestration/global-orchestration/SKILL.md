@@ -2,7 +2,7 @@
 name: global-orchestration
 description: Coordinate substantial projects with Sol ownership, bounded research and coding helpers, and independent Astra acceptance. Use for multi-step project delivery or explicit orchestration; keep simple tasks solo.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Global orchestration
@@ -33,7 +33,7 @@ For useful independent work, dispatch bounded packets to at most three helpers w
 
 Use 6.1 helpers for low-risk work with inexpensive objective checks. Escalate ambiguous, security-sensitive or repeatedly faulty work to 6.2 Sol; do not run repeated cheap repair loops. Compare observed latency, token use, price when actually known, rework and acceptance. Do not claim cheaper/faster/no quality loss without comparable measurements. Stop at a bounded milestone when budget is exhausted; retain outstanding proof.
 
-Run focused checks meaningful to the change. Reuse evidence only for identical artifacts and context. Broaden tests when changes or unresolved risk justify it. Before substantial acceptance freeze the exact candidate digest, obtain independent Astra findings tied to it, resolve findings and rerun affected checks. Any candidate change invalidates its old review. An approval is evidence, not deployment permission.
+Run focused checks meaningful to the change. Reuse evidence only for identical artifacts and context. Broaden tests when changes or unresolved risk justify it. Before substantial acceptance freeze the exact candidate digest and bind the test outcome and independent Astra review to that digest. Resolve findings and rerun affected checks. Any candidate change invalidates the old acceptance evidence. An approval is evidence, not deployment permission.
 
 ## Invariants
 

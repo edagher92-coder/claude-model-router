@@ -5,10 +5,19 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import tempfile
 import uuid
 
 PACKAGE = Path(__file__).resolve().parents[1]
+CLIENTS = ('.agents', '.codex', '.claude')
+ALIAS = 'global-orchestrator'
+COMPATIBILITY_SKILLS = ('sol-lead-orchestrator', 'quality-orchestrator', 'efficiency-orchestrator')
+INSTRUCTIONS = (('.codex', 'AGENTS.md'), ('.claude', 'CLAUDE.md'))
+RECEIPT_NAMES = ('receipt.json', 'partial-receipt.json')
+RUN_ID = re.compile(r'[0-9a-f]{32}')
+HASH = re.compile(r'[0-9a-f]{64}')
+BACKUP_NAME = re.compile(r'[0-9]{4,}\.bak')
 MARKER_START = '<!-- GLOBAL-ORCHESTRATION:START -->'
 MARKER_END = '<!-- GLOBAL-ORCHESTRATION:END -->'
 BLOCK = '''<!-- GLOBAL-ORCHESTRATION:START -->
@@ -35,9 +44,34 @@ def digest(snapshot=None):
     return sha(json.dumps(rows, separators=(',', ':')).encode()), rows
 
 def reject_links(path):
-    for parent in [path, *path.parents]:
-        if parent.is_symlink() or (hasattr(parent, 'is_junction') and parent.is_junction()):
-            raise ValueError('Linked install target refused')
+    for parent in [*reversed(path.parents), path]:
+        try:
+            entry = parent.lstat()
+        except FileNotFoundError:
+            return
+        reparse_point = getattr(entry, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+        if stat.S_ISLNK(entry.st_mode) or reparse_point:
+            raise ValueError(f'Linked path refused: {parent}')
+
+def absolute_home(home):
+    path = Path(home).absolute()
+    reject_links(path)
+    normalized = Path(os.path.abspath(path))
+    if normalized != path:
+        reject_links(normalized)
+    return normalized
+
+def regular_bytes(path):
+    reject_links(path)
+    try:
+        if not stat.S_ISREG(path.lstat().st_mode):
+            raise ValueError(f'Expected a regular file: {path}')
+        return path.read_bytes()
+    except FileNotFoundError:
+        return None
+
+def file_digest(data):
+    return None if data is None else sha(data)
 
 def atomic_write(path, data):
     reject_links(path)
@@ -46,6 +80,7 @@ def atomic_write(path, data):
     try:
         with os.fdopen(fd, 'wb') as stream:
             stream.write(data)
+        reject_links(path)
         os.replace(temp, path)
     finally:
         if os.path.exists(temp):
@@ -62,54 +97,121 @@ def operations(home, snapshot=None):
     snapshot = package_snapshot() if snapshot is None else snapshot
     ops = {}
     def amend(target, transform):
-        reject_links(target)
-        before = target.read_bytes() if target.exists() else None
+        before = regular_bytes(target)
         after = transform(before)
         if before != after:
             ops[target] = {'before': before, 'after': after}
-    for client in ['.agents', '.codex', '.claude']:
+    for client in CLIENTS:
         root = home / client / 'skills'
         for relative, data in snapshot.items():
             amend(root / 'global-orchestration' / relative, lambda _, data=data: data)
-        alias = root / 'global-orchestrator' / 'SKILL.md'
-        if not alias.exists():
-            amend(alias, lambda _: b'---\nname: global-orchestrator\ndescription: Coordinate substantial projects using the central global orchestration workflow.\n---\n\nRead [Global orchestration](../global-orchestration/SKILL.md). This alias uses the same dispatcher, configuration and evidence gates.\n')
-        for name in ['sol-lead-orchestrator', 'quality-orchestrator', 'efficiency-orchestrator']:
+        alias = root / ALIAS / 'SKILL.md'
+        amend(alias, lambda before: before if before is not None else
+              b'---\nname: global-orchestrator\ndescription: Coordinate substantial projects using the central global orchestration workflow.\n---\n\nRead [Global orchestration](../global-orchestration/SKILL.md). This alias uses the same dispatcher, configuration and evidence gates.\n')
+        for name in COMPATIBILITY_SKILLS:
             target = root / name / 'SKILL.md'
             if target.exists():
                 content = (f'---\nname: {name}\ndescription: Compatibility entry for the global project orchestration workflow.\n---\n\n'
                                'Read [Global orchestration](../global-orchestration/SKILL.md). Use its single Sol-led dispatcher and independent Astra gate; '
                                'Efficiency conserves capacity without lowering acceptance. Existing reference files are retained for history and rollback.\n').encode()
                 amend(target, lambda _, content=content: content)
-    for client, name in [('.codex', 'AGENTS.md'), ('.claude', 'CLAUDE.md')]:
+    for client, name in INSTRUCTIONS:
         target = home / client / name
         amend(target, lambda before: marked(before.decode('utf-8-sig') if before else '').encode())
     for path in ops:
         reject_links(path)
     return ops
 
-def rollback(receipt):
-    info = json.loads(receipt.read_text())
-    # Preflight every path before any rollback mutation.
+def receipt_location(receipt, selected_home):
+    receipt = Path(receipt).absolute()
+    run = receipt.parent
+    backups = run.parent
+    codex = backups.parent
+    if ('..' in receipt.parts or receipt.name not in RECEIPT_NAMES or not RUN_ID.fullmatch(run.name)
+        or backups.name != 'orchestration-backups' or codex.name != '.codex'):
+        raise ValueError('Receipt must be in its generated orchestration backup directory')
+    home = codex.parent
+    if selected_home is not None and absolute_home(selected_home) != home:
+        raise ValueError('Receipt home does not match the selected home')
+    return receipt, home
+
+def managed_targets(home):
+    skill_files = [Path('global-orchestration') / path.relative_to(PACKAGE) for path in package_files()]
+    skill_files.extend(Path(name) / 'SKILL.md' for name in (ALIAS, *COMPATIBILITY_SKILLS))
+    return {home / client / 'skills' / path for client in CLIENTS for path in skill_files} | {
+        home / client / name for client, name in INSTRUCTIONS
+    }
+
+def unique_fields(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError('Duplicate receipt field')
+    return result
+
+def valid_hash(value):
+    return isinstance(value, str) and HASH.fullmatch(value) is not None
+
+def rollback_plan(receipt, home):
+    receipt_bytes = regular_bytes(receipt)
+    if receipt_bytes is None:
+        raise ValueError('Receipt file is missing')
+    info = json.loads(receipt_bytes, object_pairs_hook=unique_fields)
+    if (not isinstance(info, dict) or info.keys() != {'schemaVersion', 'candidateDigest', 'files'}
+        or type(info['schemaVersion']) is not int or info['schemaVersion'] != 1
+        or not valid_hash(info['candidateDigest']) or not isinstance(info['files'], list)):
+        raise ValueError('Invalid rollback receipt')
+    allowed = managed_targets(home)
+    seen_targets = set()
+    seen_backups = set()
+    pending = []
     for row in info['files']:
+        if (not isinstance(row, dict) or row.keys() != {'path', 'before', 'after', 'backup'}
+            or not isinstance(row['path'], str) or not valid_hash(row['after'])):
+            raise ValueError('Invalid rollback receipt row')
         target = Path(row['path'])
-        reject_links(target)
-        if not target.is_file() or sha(target.read_bytes()) != row['after']:
-            raise ValueError('Installed file diverged; refusing rollback')
-        if row['before'] is not None:
-            backup = receipt.parent / row['backup']
-            reject_links(backup)
-            if sha(backup.read_bytes()) != row['before']:
+        if not target.is_absolute() or target not in allowed or target in seen_targets:
+            raise ValueError(f'Unmanaged or repeated rollback target: {target}')
+        seen_targets.add(target)
+        before, after, backup = row['before'], row['after'], row['backup']
+        original = None
+        if before is None:
+            if backup is not None:
+                raise ValueError('Created file must not have a backup')
+        else:
+            if (not valid_hash(before) or before == after or not isinstance(backup, str)
+                or not BACKUP_NAME.fullmatch(backup) or backup in seen_backups):
+                raise ValueError('Invalid or repeated rollback backup')
+            seen_backups.add(backup)
+            original = regular_bytes(receipt.parent / backup)
+            if file_digest(original) != before:
                 raise ValueError('Backup hash mismatch')
-    for row in reversed(info['files']):
-        target = Path(row['path'])
-        if row['before'] is None:
+        current = file_digest(regular_bytes(target))
+        if current == before:
+            continue
+        if current != after:
+            raise ValueError(f'Installed file diverged; refusing rollback: {target}')
+        pending.append((target, before, after, original))
+    return pending, len(info['files'])
+
+def rollback(receipt, home=None):
+    receipt, managed_home = receipt_location(receipt, home)
+    pending, count = rollback_plan(receipt, managed_home)
+    restored = 0
+    for target, before, after, original in reversed(pending):
+        current = file_digest(regular_bytes(target))
+        if current == before:
+            continue
+        if current != after:
+            raise ValueError(f'Installed file diverged; refusing rollback: {target}')
+        if original is None:
             target.unlink()  # Exact created file only; never recursive deletion.
         else:
-            atomic_write(target, (receipt.parent / row['backup']).read_bytes())
-    return {'status':'rolled_back', 'files':len(info['files'])}
+            atomic_write(target, original)
+        restored += 1
+    return {'status':'rolled_back', 'files':restored, 'skipped':count-restored}
 
 def install(home, expected):
+    home = absolute_home(home)
     snapshot = package_snapshot()
     actual, _ = digest(snapshot)
     if expected != actual:
@@ -119,54 +221,57 @@ def install(home, expected):
         return {'status':'unchanged', 'files':0, 'candidateDigest':actual}
     backup_root = home / '.codex' / 'orchestration-backups' / uuid.uuid4().hex
     reject_links(backup_root)
-    backup_root.mkdir(parents=True)
+    backup_root.mkdir(mode=0o700, parents=True)
     receipt = backup_root / 'receipt.json'
     info = {'schemaVersion':1, 'candidateDigest':actual, 'files':[]}
     # Save all originals before the first change. No credentials are read separately.
     for i, (target,change) in enumerate(ops.items()):
         old, data = change['before'], change['after']
-        current = target.read_bytes() if target.exists() else None
+        current = regular_bytes(target)
         if current != old:
             raise ValueError('Concurrent edit detected before backup')
         backup = f'{i:04}.bak' if old is not None else None
         if old is not None:
-            (backup_root / backup).write_bytes(old)
-        info['files'].append({'path':str(target), 'before':sha(old) if old is not None else None,
+            with (backup_root / backup).open('xb') as stream:
+                stream.write(old)
+        info['files'].append({'path':str(target), 'before':file_digest(old),
                               'after':sha(data), 'backup':backup})
     atomic_write(receipt, json.dumps(info, indent=2).encode())
-    completed = []
     try:
         for row, (target,change) in zip(info['files'], ops.items()):
             data = change['after']
-            current = sha(target.read_bytes()) if target.exists() else None
+            current = file_digest(regular_bytes(target))
             if current != row['before']:
                 raise ValueError('Concurrent edit detected')
             atomic_write(target,data)
-            completed.append(row)
-            if sha(target.read_bytes()) != row['after']:
+            if file_digest(regular_bytes(target)) != row['after']:
                 raise ValueError('Readback mismatch')
-    except Exception:
-        partial = backup_root / 'partial-receipt.json'
-        atomic_write(partial, json.dumps({**info, 'files':completed}).encode())
-        rollback(partial)
+    except Exception as install_error:
+        try:
+            rollback(receipt, home)
+        except (OSError, ValueError) as rollback_error:
+            raise RuntimeError(
+                f'Install failed ({install_error}). Rollback stopped ({rollback_error}). Receipt: {receipt}'
+            ) from rollback_error
         raise
     return {'status':'installed', 'files':len(ops), 'candidateDigest':actual, 'receipt':str(receipt)}
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--home-root', type=Path, default=Path.home())
+    parser.add_argument('--home-root', type=Path)
     parser.add_argument('--apply', action='store_true')
     parser.add_argument('--expected-digest')
     parser.add_argument('--rollback', type=Path)
     args = parser.parse_args()
     if args.rollback:
-        print(json.dumps(rollback(args.rollback), indent=2))
+        print(json.dumps(rollback(args.rollback, args.home_root), indent=2))
     elif args.apply:
-        print(json.dumps(install(args.home_root, args.expected_digest), indent=2))
+        print(json.dumps(install(args.home_root or Path.home(), args.expected_digest), indent=2))
     else:
         actual, rows = digest()
+        home = absolute_home(args.home_root or Path.home())
         print(json.dumps({'status':'preview', 'candidateDigest':actual, 'packageFiles':len(rows),
-                          'targets':[str(p) for p in operations(args.home_root)]}, indent=2))
+                          'targets':[str(p) for p in operations(home)]}, indent=2))
 
 if __name__ == '__main__':
     main()

@@ -9,9 +9,9 @@ function fixture(role='sol') {
     attempt:0, estimatedTokens:500, estimatedSeconds:10,
     budget:{remainingTokens:2000, remainingSeconds:60}};
   const models=[...new Set(Object.values(policy.models).flat())];
-  const host={now, scope:packet.scope, surface:'codex', allowedModels:models,
+  const host={now, accountId:'fixture_account', scope:packet.scope, surface:'codex', allowedModels:models,
     availableSlots:4, activeHelpers:0,
-    capabilities:models.map(model=>({model, surface:'codex', scope:packet.scope,
+    capabilities:models.map(model=>({model, accountId:'fixture_account', surface:'codex', scope:packet.scope,
       available:true, observedAt:now, dataClasses:['public'],
       reasoningEfforts:['low','medium','high','xhigh','max','ultra']})),
     allowance:{accountId:'fixture_account', relevantWindows:['short','weekly'],

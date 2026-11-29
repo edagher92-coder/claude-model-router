@@ -4,6 +4,8 @@ export const policy = JSON.parse(readFileSync(new URL('../policy.json', import.m
 const roles = Object.keys(policy.models);
 const hash = /^[a-f0-9]{64}$/;
 const opaque = /^[a-zA-Z0-9_-]{1,80}$/;
+const isDigest = value => typeof value === 'string' && hash.test(value);
+const isOpaqueId = value => typeof value === 'string' && opaque.test(value);
 const finite = x => typeof x === 'number' && Number.isFinite(x) && x >= 0;
 const result = (status, reason, extra={}) => ({status, reason, ...extra});
 const effortPolicy = policy.reasoning;
@@ -69,6 +71,10 @@ export function route(packet, host) {
     || packet.budget.remainingTokens < packet.estimatedTokens || packet.budget.remainingSeconds < packet.estimatedSeconds)
     return result('hold','remaining_budget');
   if (host.surface === 'claude-native') return result('handoff','gpt_bridge_unverified');
+  const {accountId} = host;
+  if (!isOpaqueId(accountId)) return result('hold','execution_account_unknown');
+  if (host.allowance?.accountId !== undefined && host.allowance.accountId !== accountId)
+    return result('hold','allowance_account_mismatch');
   let allowance;
   try { allowance = evaluateAllowance({...host.allowance, now:host.now, maxAgeMs:policy.evidenceMaxAgeMs}); }
   catch { return result('hold','usage_unknown'); }
@@ -86,7 +92,8 @@ export function route(packet, host) {
   let effortUnavailable = false;
   for (const model of candidates) {
     if (!host.allowedModels.includes(model)) continue;
-    const rows = host.capabilities.filter(c => c.model === model && c.surface === host.surface && c.scope === host.scope);
+    const rows = host.capabilities.filter(c => c?.model === model && c.accountId === accountId
+      && c.surface === host.surface && c.scope === host.scope);
     if (rows.length !== 1) continue;
     const cap = rows[0];
     if (cap.available !== true || !finite(cap.observedAt) || cap.observedAt > host.now
@@ -105,14 +112,16 @@ export function route(packet, host) {
     effortUnavailable ? 'required_reasoning_unavailable' : 'required_model_unavailable');
 }
 
-// The caller must supply a receipt from the trusted actual invocation channel.
-// This function validates evidence shape/binding; it cannot authenticate arbitrary JSON.
-export function acceptance({candidateDigest, testsPassed, review, authorInvocationId, now}={}) {
-  if (!hash.test(candidateDigest || '') || !finite(now) || !opaque.test(authorInvocationId || ''))
+// Both receipts must come from trusted execution channels. This binds their
+// candidate identities without treating a self-reported result as evidence.
+export function acceptance({candidateDigest, tests, review, authorInvocationId, now}={}) {
+  if (!isDigest(candidateDigest) || !finite(now) || !isOpaqueId(authorInvocationId))
     throw new TypeError('Invalid candidate');
-  if (testsPassed !== true) return result('waiting','tests_required');
+  if (tests?.passed !== true || !isDigest(tests.candidateDigest))
+    return result('waiting','tests_required');
+  if (tests.candidateDigest !== candidateDigest) return result('waiting','tests_candidate_mismatch');
   if (!review || review.model !== 'gpt-6.2-astra' || review.verdict !== 'pass'
-    || review.candidateDigest !== candidateDigest || !opaque.test(review.invocationId || '')
+    || review.candidateDigest !== candidateDigest || !isOpaqueId(review.invocationId)
     || review.invocationId === authorInvocationId || !finite(review.completedAt) || review.completedAt > now)
     return result('waiting','independent_astra_required');
   return result('accepted','matching_tests_and_astra', {deploymentAuthorized:false});
@@ -120,14 +129,14 @@ export function acceptance({candidateDigest, testsPassed, review, authorInvocati
 
 export function auditProjection(event={}) {
   const out = {schemaVersion:1};
-  for (const key of ['runId','packetId']) if (opaque.test(event[key] || '')) out[key]=event[key];
+  for (const key of ['runId','packetId']) if (isOpaqueId(event[key])) out[key]=event[key];
   if (roles.includes(event.role)) out.role=event.role;
   if (Object.values(policy.models).flat().includes(event.model)) out.model=event.model;
   if (effortRank(event.reasoningEffort) >= 0) out.reasoningEffort=event.reasoningEffort;
   if (reasoningReasons.includes(event.reasoningReason)) out.reasoningReason=event.reasoningReason;
-  if (hash.test(event.candidateDigest || '')) out.candidateDigest=event.candidateDigest;
+  if (isDigest(event.candidateDigest)) out.candidateDigest=event.candidateDigest;
   const states=['eligible','hold','wait','handoff','waiting_review','keep_on_sol','accepted','waiting'];
-  const reasons=['permission_required','scope_mismatch','no_automatic_retry','attempt_budget','packet_budget','remaining_budget','gpt_bridge_unverified','usage_unknown','window_exhausted','below_15','helper_not_suitable','helper_failed_escalate','host_capacity','helper_capacity','verified_capability','required_model_unavailable','required_reasoning_unavailable','tests_required','independent_astra_required','matching_tests_and_astra'];
+  const reasons=['permission_required','scope_mismatch','no_automatic_retry','attempt_budget','packet_budget','remaining_budget','gpt_bridge_unverified','execution_account_unknown','allowance_account_mismatch','usage_unknown','window_exhausted','below_15','helper_not_suitable','helper_failed_escalate','host_capacity','helper_capacity','verified_capability','required_model_unavailable','required_reasoning_unavailable','tests_required','tests_candidate_mismatch','independent_astra_required','matching_tests_and_astra'];
   if (states.includes(event.status)) out.status=event.status;
   if (reasons.includes(event.reason)) out.reason=event.reason;
   for (const key of ['inputTokens','outputTokens','elapsedMs','cost']) if (finite(event[key])) out[key]=event[key];

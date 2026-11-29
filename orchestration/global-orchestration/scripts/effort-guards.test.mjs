@@ -24,6 +24,7 @@ function context(role = 'sol') {
   const models = [...new Set(Object.values(policy.models).flat())];
   const host = {
     now,
+    accountId: 'account_1',
     scope: packet.scope,
     surface: 'codex',
     allowedModels: models,
@@ -31,6 +32,7 @@ function context(role = 'sol') {
     activeHelpers: 0,
     capabilities: models.map(model => ({
       model,
+      accountId: 'account_1',
       surface: 'codex',
       scope: packet.scope,
       available: true,
