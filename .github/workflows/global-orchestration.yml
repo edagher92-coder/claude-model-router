@@ -1,0 +1,35 @@
+name: Global orchestration policy
+
+on:
+  pull_request:
+    paths:
+      - 'orchestration/**'
+      - '.github/workflows/global-orchestration.yml'
+      - '.gitattributes'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  policy:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: orchestration/global-orchestration
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test scripts/allowance.test.mjs scripts/router.test.mjs
+      - run: python -B scripts/install_test.py
