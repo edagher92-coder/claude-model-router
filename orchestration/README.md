@@ -5,7 +5,7 @@ The [portable skill](global-orchestration/SKILL.md) defines the Sol, Terra, Luna
 Run these checks from `orchestration/global-orchestration` using Node 22 and Python 3.12 or later:
 
 ```sh
-node --test scripts/allowance.test.mjs scripts/router.test.mjs
+node --test "scripts/*.test.mjs"
 python3 -B scripts/install_test.py
 python3 -B scripts/install.py
 ```

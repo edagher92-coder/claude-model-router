@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.1",
+  "version": "1.1.0",
   "objectives": ["output_quality", "total_effort", "project_completion_time"],
   "models": {
     "sol": ["gpt-6.2-sol"],
@@ -9,6 +9,14 @@
     "astra": ["gpt-6.2-astra"]
   },
   "budgets": {"maxHelpers": 3, "maxAttempts": 2, "maxPacketTokens": 12000, "maxPacketSeconds": 300},
+  "reasoning": {
+    "levels": ["low", "medium", "high", "xhigh", "max", "ultra"],
+    "complexityTargets": {"routine": "low", "standard": "medium", "complex": "high"},
+    "riskFloors": {"low": "low", "material": "medium", "high": "high"},
+    "reviewFloor": "high",
+    "defaultCeiling": "high",
+    "verificationRetryCeiling": "high"
+  },
   "evidenceMaxAgeMs": 300000,
   "logRetentionDays": 14,
   "execution": "advisory-only; host owns provider invocation, metering and permissions"

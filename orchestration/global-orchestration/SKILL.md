@@ -2,7 +2,7 @@
 name: global-orchestration
 description: Coordinate substantial projects with Sol ownership, bounded research and coding helpers, and independent Astra acceptance. Use for multi-step project delivery or explicit orchestration; keep simple tasks solo.
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Global orchestration
@@ -18,6 +18,8 @@ Optimise output quality, total effort, and time to completed projects together. 
 - Current interface tool schemas govern IDs and reasoning; caches and docs are corroboration only. Availability in this desktop session does not establish API, Linux, Claude, or another account availability.
 
 For routing decisions read [policy.json](policy.json) and use the pure helper in [scripts/router.mjs](scripts/router.mjs). It produces decisions, not model calls. See [integration](references/integration.md) for execution and installation limits.
+
+For each new work packet, choose routine, standard, or complex from its verification burden. Provide the host-attested supported reasoning levels and a packet ceiling. Use the least supported level that satisfies the route's quality floor. Escalate one step for a confirmed Sol verification retry inside its existing budget. A fresh independent packet starts from its own complexity. Record requested and observed execution separately.
 
 When extending execution adapters, consult [the three selected public sources](references/public-repositories.md). Reuse their deterministic routing and bounded workflow patterns within the existing system; preserve upstream licences for copied material.
 

@@ -6,6 +6,45 @@ const hash = /^[a-f0-9]{64}$/;
 const opaque = /^[a-zA-Z0-9_-]{1,80}$/;
 const finite = x => typeof x === 'number' && Number.isFinite(x) && x >= 0;
 const result = (status, reason, extra={}) => ({status, reason, ...extra});
+const effortPolicy = policy.reasoning;
+const effortRank = effort => effortPolicy.levels.indexOf(effort);
+const reasoningReasons = ['task_complexity', 'risk_floor', 'review_floor', 'verification_retry'];
+
+function reasoningTarget(packet) {
+  const request = packet.reasoning;
+  if (request === undefined) return null;
+  if (!request || typeof request !== 'object' || Array.isArray(request)
+    || typeof request.complexity !== 'string'
+    || !Object.hasOwn(effortPolicy.complexityTargets, request.complexity)
+    || (request.maxEffort !== undefined && effortRank(request.maxEffort) < 0))
+    throw new TypeError('Invalid task reasoning request');
+
+  let minimum = effortRank(effortPolicy.complexityTargets[request.complexity]);
+  let reason = 'task_complexity';
+  const riskFloor = effortRank(effortPolicy.riskFloors[packet.risk]);
+  if (riskFloor > minimum) {
+    minimum = riskFloor;
+    reason = 'risk_floor';
+  }
+  const reviewFloor = effortRank(effortPolicy.reviewFloor);
+  if (packet.role === 'astra' && reviewFloor >= minimum) {
+    minimum = reviewFloor;
+    reason = 'review_floor';
+  }
+  const retryCeiling = effortRank(effortPolicy.verificationRetryCeiling);
+  if (packet.role === 'sol' && packet.attempt > 0
+    && packet.priorFailure === 'verification' && minimum < retryCeiling) {
+    minimum += 1;
+    reason = 'verification_retry';
+  }
+  return {minimum, ceiling:effortRank(request.maxEffort ?? effortPolicy.defaultCeiling), reason};
+}
+
+function chooseEffort(capability, target) {
+  if (!Array.isArray(capability.reasoningEfforts)) return undefined;
+  return effortPolicy.levels.find((level, rank) => rank >= target.minimum
+    && rank <= target.ceiling && capability.reasoningEfforts.includes(level));
+}
 
 // Pure routing policy. No requests, shell commands, persistence or secrets.
 export function route(packet, host) {
@@ -21,7 +60,7 @@ export function route(packet, host) {
   if (!['codex','api','claude-native'].includes(host.surface)) throw new TypeError('Unknown surface');
   if (packet.authorized !== true) return result('hold','permission_required');
   if (packet.scope !== host.scope) return result('hold','scope_mismatch');
-  if (packet.priorFailure === 'safety' || packet.priorFailure === 'indeterminate')
+  if (['refusal','safety','indeterminate'].includes(packet.priorFailure))
     return result('hold','no_automatic_retry');
   if (packet.attempt >= policy.budgets.maxAttempts) return result('hold','attempt_budget');
   if (packet.estimatedTokens > policy.budgets.maxPacketTokens || packet.estimatedSeconds > policy.budgets.maxPacketSeconds)
@@ -42,7 +81,9 @@ export function route(packet, host) {
   if (helper && (!Number.isInteger(host.activeHelpers) || host.activeHelpers < 0)) throw new TypeError('Invalid helper count');
   const maxHelpers = allowance.mode === 'efficiency' ? 1 : policy.budgets.maxHelpers;
   if (helper && host.activeHelpers >= maxHelpers) return result('wait','helper_capacity');
+  const target = reasoningTarget(packet);
   const candidates = policy.models[packet.role];
+  let effortUnavailable = false;
   for (const model of candidates) {
     if (!host.allowedModels.includes(model)) continue;
     const rows = host.capabilities.filter(c => c.model === model && c.surface === host.surface && c.scope === host.scope);
@@ -51,10 +92,17 @@ export function route(packet, host) {
     if (cap.available !== true || !finite(cap.observedAt) || cap.observedAt > host.now
       || host.now-cap.observedAt > policy.evidenceMaxAgeMs || !Array.isArray(cap.dataClasses)
       || !cap.dataClasses.includes(packet.dataClass)) continue;
+    const reasoningEffort = target ? chooseEffort(cap, target) : undefined;
+    if (target && !reasoningEffort) {
+      effortUnavailable = true;
+      continue;
+    }
     return result('eligible','verified_capability', {role:packet.role, model, mode:allowance.mode,
-      fallback:model !== candidates[0], maxHelpers, execution:'not_invoked'});
+      fallback:model !== candidates[0], maxHelpers, execution:'not_invoked',
+      ...(target ? {reasoningEffort, reasoningReason:target.reason} : {})});
   }
-  return result(packet.role === 'astra' ? 'waiting_review' : 'hold','required_model_unavailable');
+  return result(packet.role === 'astra' ? 'waiting_review' : 'hold',
+    effortUnavailable ? 'required_reasoning_unavailable' : 'required_model_unavailable');
 }
 
 // The caller must supply a receipt from the trusted actual invocation channel.
@@ -75,9 +123,11 @@ export function auditProjection(event={}) {
   for (const key of ['runId','packetId']) if (opaque.test(event[key] || '')) out[key]=event[key];
   if (roles.includes(event.role)) out.role=event.role;
   if (Object.values(policy.models).flat().includes(event.model)) out.model=event.model;
+  if (effortRank(event.reasoningEffort) >= 0) out.reasoningEffort=event.reasoningEffort;
+  if (reasoningReasons.includes(event.reasoningReason)) out.reasoningReason=event.reasoningReason;
   if (hash.test(event.candidateDigest || '')) out.candidateDigest=event.candidateDigest;
   const states=['eligible','hold','wait','handoff','waiting_review','keep_on_sol','accepted','waiting'];
-  const reasons=['permission_required','scope_mismatch','no_automatic_retry','attempt_budget','packet_budget','remaining_budget','gpt_bridge_unverified','usage_unknown','window_exhausted','below_15','helper_not_suitable','helper_failed_escalate','host_capacity','helper_capacity','verified_capability','required_model_unavailable','tests_required','independent_astra_required','matching_tests_and_astra'];
+  const reasons=['permission_required','scope_mismatch','no_automatic_retry','attempt_budget','packet_budget','remaining_budget','gpt_bridge_unverified','usage_unknown','window_exhausted','below_15','helper_not_suitable','helper_failed_escalate','host_capacity','helper_capacity','verified_capability','required_model_unavailable','required_reasoning_unavailable','tests_required','independent_astra_required','matching_tests_and_astra'];
   if (states.includes(event.status)) out.status=event.status;
   if (reasons.includes(event.reason)) out.reason=event.reason;
   for (const key of ['inputTokens','outputTokens','elapsedMs','cost']) if (finite(event[key])) out[key]=event[key];
