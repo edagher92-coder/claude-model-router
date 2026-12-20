@@ -4,6 +4,8 @@ Quality-first Claude model routing with cost control, current model metadata, ef
 
 This repo provides a small Python router for API traffic. A fast Haiku classifier chooses a tier, then the router dispatches the task to the appropriate model. Every call is logged so you can inspect tier mix, token use, and fallback behavior.
 
+For the shared Codex and Claude project workflow, see [Global orchestration](orchestration/README.md).
+
 ## Current model registry
 
 | Tier | Model | API ID | Default use |
