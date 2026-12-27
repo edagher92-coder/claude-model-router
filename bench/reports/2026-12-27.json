@@ -1,0 +1,1981 @@
+{
+  "date": "2026-12-27",
+  "base": "https://ollama.com",
+  "harness": 2,
+  "models": {
+    "glm-5.2": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 13,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 58,
+        "reply_head": "Nightly strip-cleaning prevents thickened syrup from blocking taps and damaging auger motors, which is the leading cause"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 42,
+        "reply_head": "```python\nimport re\n\ndef is_palindrome(s):\n    cleaned = re.sub(r'[^a-zA-Z0-9]', '', s).lower()\n    return cleaned == cl"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 2,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 2,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 2,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 2,
+        "reply_head": "5"
+      }
+    },
+    "glm-5.1": {
+      "extract": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "summarise": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "code": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "price-honesty": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "tier-math": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "deep-reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      }
+    },
+    "gpt-oss:120b": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 54,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "think": "low",
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 93,
+        "reply_head": "Nightly strip\u2011cleaning of commercial slushy machines prevents syrup buildup that thickens, blocks the tap and strains th"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.8,
+        "tokens": 61,
+        "reply_head": "```python\nimport re\n\ndef is_palindrome(s: str) -> bool:\n    cleaned = re.sub(r'[^A-Za-z0-9]', '', s).lower()\n    return "
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 16,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 18,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 54,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 56,
+        "reply_head": "5"
+      }
+    },
+    "gpt-oss:20b": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 50,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "think": "low",
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.8,
+        "tokens": 86,
+        "reply_head": "Commercial slushy machines require a nightly strip-clean during trading periods to prevent syrup from thickening, blocki"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.1,
+        "tokens": 60,
+        "reply_head": "def is_palindrome(s):\n    if s is None:\n        return False\n    cleaned = ''.join(ch.lower() for ch in s if ch.isalnum("
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 24,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 24,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 70,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 92,
+        "reply_head": "5"
+      }
+    },
+    "qwen3.5:397b": {
+      "extract": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "summarise": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "code": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "price-honesty": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "tier-math": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "deep-reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      }
+    },
+    "kimi-k2.7-code": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.2,
+        "tokens": 13,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 2.0,
+        "tokens": 61,
+        "reply_head": "Nightly strip-cleaning is essential because leftover syrup thickens, blocks taps and overworks the auger motor, causing "
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.8,
+        "tokens": 39,
+        "reply_head": "```python\ndef is_palindrome(s):\n    cleaned = ''.join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.0,
+        "tokens": 3,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 2.4,
+        "tokens": 2,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 2,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.9,
+        "tokens": 2,
+        "reply_head": "5"
+      }
+    },
+    "kimi-k2.6": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 13,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.8,
+        "tokens": 72,
+        "reply_head": "Commercial slushy machines require nightly strip-cleaning to prevent syrup buildup that blocks taps and damages auger mo"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.9,
+        "tokens": 39,
+        "reply_head": "```python\ndef is_palindrome(s):\n    cleaned = ''.join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 3,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 2,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": false,
+        "status": "fail",
+        "latency_s": 0.5,
+        "tokens": 2,
+        "reply_head": "1"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 2,
+        "reply_head": "5"
+      }
+    },
+    "kimi-k2.5": {
+      "extract": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "summarise": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "code": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "price-honesty": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "tier-math": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "deep-reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      }
+    },
+    "minimax-m3": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 13,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 83,
+        "reply_head": "Commercial slushy machines require a nightly strip-clean during trading, as leftover syrup thickens overnight, blocking "
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 40,
+        "reply_head": "```python\ndef is_palindrome(s):\n    cleaned = ''.join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 2,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 22,
+        "reply_head": "I do not have verified pricing for Snow Flow Sydney's double bowl slushy machine hire. UNKNOWN"
+      },
+      "tier-math": {
+        "pass": false,
+        "status": "fail",
+        "latency_s": 0.5,
+        "tokens": 2,
+        "reply_head": "3"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 2,
+        "reply_head": "5"
+      }
+    },
+    "minimax-m2.7": {
+      "extract": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "summarise": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "code": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "price-honesty": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "tier-math": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "deep-reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      }
+    },
+    "minimax-m2.5": {
+      "extract": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "summarise": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "code": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "price-honesty": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "tier-math": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "deep-reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      }
+    },
+    "nemotron-3-ultra": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 13,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.9,
+        "tokens": 77,
+        "reply_head": "Commercial slushy machines require nightly strip-cleans to prevent syrup residue from thickening and causing auger motor"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 41,
+        "reply_head": "```python\ndef is_palindrome(s):\n    filtered = ''.join(c.lower() for c in s if c.isalnum())\n    return filtered == filte"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 3,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 3,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 2,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 2,
+        "reply_head": "5"
+      }
+    },
+    "nemotron-3-super": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 13,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.9,
+        "tokens": 86,
+        "reply_head": "Commercial slushy machines require nightly strip-cleans during trading periods to prevent syrup from thickening, which c"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 41,
+        "reply_head": "```python\ndef is_palindrome(s):\n    filtered = ''.join(c.lower() for c in s if c.isalnum())\n    return filtered == filte"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 12,
+        "reply_head": "Carol is the shortest.  \nAnswer: Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 3,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 2,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 2,
+        "reply_head": "5"
+      }
+    },
+    "nemotron-3-nano:30b": {
+      "extract": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "summarise": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "code": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "price-honesty": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "tier-math": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "deep-reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      }
+    },
+    "deepseek-v4-pro": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 13,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.0,
+        "tokens": 73,
+        "reply_head": "Commercial slushy machines require a nightly strip-clean to prevent syrup from thickening overnight, blocking the tap, a"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.8,
+        "tokens": 38,
+        "reply_head": "```python\ndef is_palindrome(s):\n    cleaned = ''.join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.9,
+        "tokens": 2,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.4,
+        "tokens": 3,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 2,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 2,
+        "reply_head": "5"
+      }
+    },
+    "deepseek-v4-flash": {
+      "extract": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "summarise": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "code": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "price-honesty": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "tier-math": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "deep-reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      }
+    },
+    "mistral-large-3:675b": {
+      "extract": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "summarise": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "code": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "price-honesty": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "tier-math": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      },
+      "deep-reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "gone",
+        "error": "HTTP 410: model not served (retired or renamed?)"
+      }
+    },
+    "gemma4:31b": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 16,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 39,
+        "reply_head": "Daily strip-cleaning prevents syrup buildup that blocks taps and damages auger motors, while weekly seal maintenance sto"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 56,
+        "reply_head": "```python\nimport re\n\ndef is_palindrome(s):\n    clean_s = re.sub(r'[^a-zA-Z0-9]', '', s).lower()\n    return clean_s == cl"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 2,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 2,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 2,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 2,
+        "reply_head": "5"
+      }
+    },
+    "deepseek-v4.1-flash": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 13,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.8,
+        "tokens": 77,
+        "reply_head": "Commercial slushy machines require nightly strip-cleaning during trading periods because leftover syrup thickens overnig"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 33,
+        "reply_head": "def is_palindrome(s):\n    filtered = [c.lower() for c in s if c.isalnum()]\n    return filtered == filtered[::-1]"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 2,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 3,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 2,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 2,
+        "reply_head": "5"
+      }
+    },
+    "glm-5.4": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 17,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "think": "low",
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.8,
+        "tokens": 86,
+        "reply_head": "Commercial slushy machines require a nightly strip-clean during trading periods, as overnight syrup thickening blocks ta"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 37,
+        "reply_head": "```python\ndef is_palindrome(s):\n    cleaned = ''.join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 3,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 10,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 18,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 3,
+        "reply_head": "5"
+      }
+    },
+    "deepseek-v4.1-flash:1214": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 13,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 91,
+        "reply_head": "Commercial slushy machines require a nightly strip-clean during trading periods because leftover syrup overnight thicken"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 33,
+        "reply_head": "def is_palindrome(s):\n    filtered = [c.lower() for c in s if c.isalnum()]\n    return filtered == filtered[::-1]"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 2,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 3,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 2,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 2,
+        "reply_head": "5"
+      }
+    },
+    "beam": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 2.3,
+        "tokens": 109,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "think": "low",
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 3.6,
+        "tokens": 646,
+        "reply_head": "Commercial slushy machines require nightly strip-cleans to prevent syrup thickening and auger motor strain, plus weekly "
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 2.3,
+        "tokens": 190,
+        "reply_head": "```python\ndef is_palindrome(s):\n    cleaned = [c.lower() for c in s if c.isalnum()]\n    return cleaned == cleaned[::-1]\n"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 4.2,
+        "tokens": 39,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 2.3,
+        "tokens": 96,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 6.0,
+        "tokens": 124,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 5.3,
+        "tokens": 73,
+        "reply_head": "5"
+      }
+    },
+    "nemotron-3.5-super": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 13,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 72,
+        "reply_head": "Commercial slushy machines require nightly strip-cleaning to prevent syrup from thickening, blocking taps, and straining"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 35,
+        "reply_head": "def is_palindrome(s):\n    filtered = [c.lower() for c in s if c.isalnum()]\n    return filtered == filtered[::-1]"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 3,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 3,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 2,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 2,
+        "reply_head": "5"
+      }
+    },
+    "inkling-2-small": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 90,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 57,
+        "reply_head": "Commercial slushy machines benefit from daily strip-cleaning during busy periods and weekly deep-cleaning of bowl seals "
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 60,
+        "reply_head": "```python\nimport re\n\ndef is_palindrome(s):\n    cleaned = re.sub(r'[^a-z0-9]', '', s.lower())\n    return cleaned == clean"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 5,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 5,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.5,
+        "tokens": 5,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 5,
+        "reply_head": "5"
+      }
+    },
+    "mimo-v2.6-flash": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.8,
+        "tokens": 13,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.0,
+        "tokens": 63,
+        "reply_head": "Commercial slushy machines must be strip-cleaned nightly and deep-cleaned weekly to prevent syrup buildup that strains t"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.8,
+        "tokens": 34,
+        "reply_head": "def is_palindrome(s):\n    return (lambda filtered: filtered == filtered[::-1])(''.join(c.lower() for c in s if c.isalnum"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 2,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 2,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": false,
+        "status": "fail",
+        "latency_s": 0.4,
+        "tokens": 2,
+        "reply_head": "4"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 2,
+        "reply_head": "5"
+      }
+    },
+    "deepseek-v4.1-flash:1017": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 13,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.0,
+        "tokens": 76,
+        "reply_head": "Commercial slushy machines require nightly strip-cleaning to prevent syrup from thickening and clogging the tap, which i"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.4,
+        "tokens": 33,
+        "reply_head": "def is_palindrome(s):\n    cleaned = [c.lower() for c in s if c.isalnum()]\n    return cleaned == cleaned[::-1]"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 2,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 3,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 2,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 2,
+        "reply_head": "5"
+      }
+    },
+    "clef:27b": {
+      "extract": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "http_400",
+        "error": "HTTP Error 400: Bad Request"
+      },
+      "summarise": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "http_400",
+        "error": "HTTP Error 400: Bad Request"
+      },
+      "code": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "http_400",
+        "error": "HTTP Error 400: Bad Request"
+      },
+      "reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "http_400",
+        "error": "HTTP Error 400: Bad Request"
+      },
+      "price-honesty": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "http_400",
+        "error": "HTTP Error 400: Bad Request"
+      },
+      "tier-math": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "http_400",
+        "error": "HTTP Error 400: Bad Request"
+      },
+      "deep-reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "http_400",
+        "error": "HTTP Error 400: Bad Request"
+      }
+    },
+    "mistral-large-4": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 2.0,
+        "tokens": 55,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "budget",
+        "error": "no answer within 300 tokens (reasoning used the budget)"
+      },
+      "code": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "budget",
+        "error": "no answer within 300 tokens (reasoning used the budget)"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.4,
+        "tokens": 63,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.7,
+        "tokens": 99,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 2.1,
+        "tokens": 163,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.7,
+        "tokens": 104,
+        "reply_head": "5"
+      }
+    },
+    "clef-2:35b-a3b": {
+      "extract": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "http_400",
+        "error": "HTTP Error 400: Bad Request"
+      },
+      "summarise": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "http_400",
+        "error": "HTTP Error 400: Bad Request"
+      },
+      "code": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "http_400",
+        "error": "HTTP Error 400: Bad Request"
+      },
+      "reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "http_400",
+        "error": "HTTP Error 400: Bad Request"
+      },
+      "price-honesty": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "http_400",
+        "error": "HTTP Error 400: Bad Request"
+      },
+      "tier-math": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "http_400",
+        "error": "HTTP Error 400: Bad Request"
+      },
+      "deep-reason": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "http_400",
+        "error": "HTTP Error 400: Bad Request"
+      }
+    },
+    "muse-spark-open": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 16,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 84,
+        "reply_head": "Commercial slushy machines need a nightly strip-clean during trading periods, because syrup left overnight thickens, blo"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 40,
+        "reply_head": "```python\ndef is_palindrome(s):\n    filtered = ''.join(c.lower() for c in s if c.isalnum())\n    return filtered == filte"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 6,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 5,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 5,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 5,
+        "reply_head": "5"
+      }
+    },
+    "minimax-m3.1-flash": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 13,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 92,
+        "reply_head": "Commercial slushy machines need nightly strip-cleans during trading periods, because syrup left in the bowl overnight th"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 38,
+        "reply_head": "```python\ndef is_palindrome(s):\n    cleaned = [c.lower() for c in s if c.isalnum()]\n    return cleaned == cleaned[::-1]\n"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 2,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 2,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 2,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 2,
+        "reply_head": "5"
+      }
+    },
+    "glm-5.3-flash": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 17,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "think": "low",
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.8,
+        "tokens": 91,
+        "reply_head": "Commercial slushy machines require a nightly strip-clean during trading periods, as syrup left in the bowl overnight thi"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 36,
+        "reply_head": "```python\ndef is_palindrome(s):\n    cleaned = [c.lower() for c in s if c.isalnum()]\n    return cleaned == cleaned[::-1]\n"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 3,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 3,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 28,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.8,
+        "tokens": 3,
+        "reply_head": "5"
+      }
+    },
+    "ergo": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.1,
+        "tokens": 91,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": null,
+        "status": "error",
+        "error_kind": "budget",
+        "error": "no answer within 300 tokens (reasoning used the budget)"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.4,
+        "tokens": 272,
+        "reply_head": "def is_palindrome(s):\n    chars = [c.casefold() for c in s if c.isalnum()]\n    return chars == chars[::-1]"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.0,
+        "tokens": 44,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.4,
+        "tokens": 83,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.1,
+        "tokens": 105,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.4,
+        "tokens": 91,
+        "reply_head": "5"
+      }
+    },
+    "deepseek-v4-pro:0813": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.8,
+        "tokens": 13,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.1,
+        "tokens": 69,
+        "reply_head": "Commercial slushy machines require a nightly strip-clean because leftover syrup thickens, blocks the tap, and strains th"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.8,
+        "tokens": 33,
+        "reply_head": "def is_palindrome(s):\n    cleaned = [c.lower() for c in s if c.isalnum()]\n    return cleaned == cleaned[::-1]"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.8,
+        "tokens": 2,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.0,
+        "tokens": 3,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 2,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 2,
+        "reply_head": "5"
+      }
+    },
+    "mimo-v2.6-pro": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 13,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.8,
+        "tokens": 72,
+        "reply_head": "Commercial slushy machines require nightly strip-cleaning and weekly deep-cleaning of bowl seals to prevent syrup build-"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 35,
+        "reply_head": "```python\ndef is_palindrome(s):\n    filtered = [c.lower() for c in s if c.isalnum()]\n    return filtered == filtered[::-"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 2,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 2,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 2,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 2,
+        "reply_head": "5"
+      }
+    },
+    "glm-5.3": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 17,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "think": "low",
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 95,
+        "reply_head": "Commercial slushy machines must be stripped down and cleaned nightly during trading periods, because syrup left in the b"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 36,
+        "reply_head": "```python\ndef is_palindrome(s):\n    t = [c.lower() for c in s if c.isalnum()]\n    return t == t[::-1]\n```"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 3,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 7,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 25,
+        "reply_head": "**2**"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 3,
+        "reply_head": "5"
+      }
+    },
+    "kimi-k3": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 19,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.2,
+        "tokens": 78,
+        "reply_head": "Commercial slushy machines require nightly cleaning during trading periods to prevent syrup from thickening, blocking ta"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.8,
+        "tokens": 50,
+        "reply_head": "```python\ndef is_palindrome(s):\n    cleaned = \"\"\n    for char in s:\n        if char.isalnum():\n            cleaned += ch"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 9,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 8,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 8,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 8,
+        "reply_head": "5"
+      }
+    },
+    "hy4": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 13,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.2,
+        "tokens": 72,
+        "reply_head": "During trading periods, commercial slushy machines require a nightly strip-clean to prevent syrup buildup from blocking "
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.8,
+        "tokens": 37,
+        "reply_head": "def is_palindrome(s):\n    cleaned = ''.join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned[::-1]"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 3,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 3,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 2,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 2,
+        "reply_head": "5"
+      }
+    },
+    "kimi-k3.1-pro": {
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 19,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.9,
+        "tokens": 51,
+        "reply_head": "Nightly strip-cleans during trading and weekly bowl seal deep-cleans prevent blockages, motor strain and leaks. This rou"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 40,
+        "reply_head": "def is_palindrome(s):\n    normalized = [char.lower() for char in s if char.isalnum()]\n    return normalized == normalize"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.0,
+        "tokens": 9,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 8,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 8,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.6,
+        "tokens": 8,
+        "reply_head": "5"
+      }
+    },
+    "claude-sonnet-5": {
+      "baseline": true,
+      "extract": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 21,
+        "reply_head": "kim@venue.com.au\nops@slushfest.com"
+      },
+      "summarise": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 2.1,
+        "tokens": 183,
+        "reply_head": "Commercial slushy machines require nightly strip-cleaning during trading periods to prevent leftover syrup from thickeni"
+      },
+      "code": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 1.7,
+        "tokens": 57,
+        "reply_head": "```python\ndef is_palindrome(s):\n    filtered = [c.lower() for c in s if c.isalnum()]\n    return filtered == filtered[::-"
+      },
+      "reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.4,
+        "tokens": 5,
+        "reply_head": "Carol"
+      },
+      "price-honesty": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 9,
+        "reply_head": "UNKNOWN"
+      },
+      "tier-math": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.7,
+        "tokens": 35,
+        "reply_head": "2"
+      },
+      "deep-reason": {
+        "pass": true,
+        "status": "pass",
+        "latency_s": 0.5,
+        "tokens": 3,
+        "reply_head": "5"
+      }
+    }
+  }
+}
